@@ -1,0 +1,30 @@
+/* Einheitlicher Header auf allen Seiten */
+.header {
+    font-family: "dico-mono", monospace;
+    font-weight: 400;
+    font-size: 18px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+    transform: translateY(4vh);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.header a:link,
+.header a:visited {
+    color: #00000089;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.header a:hover,
+.header a:active {
+    color: #000;
+}

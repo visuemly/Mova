@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cristine Jungo</title>
+    <link rel="stylesheet" href="einzelseiten-künstler.css">
+    <link rel="stylesheet" href="../transition.css">
+    <link rel="stylesheet" href="../header.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://use.typekit.net/zay3aat.css">
+    <script src="../transition.js"></script>
+    <style>
+        @supports not (animation-timeline: scroll()) {
+            .status-item { opacity: 0.6; }
+        }
+        @media (max-width: 600px) {
+            .status { --hoehe: 70svh; --rand: 6px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="../home.html">Mova</a>
+        <a href="../Index.html">Index</a>
+        <a href="../about.html">About</a>
+    </div>
+    <nav class="status" style="--n:8; --hoehe:30svh" aria-label="Übersicht aller Videos">
+        <a class="status-item" href="#s1" style="--i:0" title="Schlusskritik"><video src="../Assets/Cristine%20Jungo/statisch/2017_Schlusskritik.mp4#t=0.1" poster="../Assets Kopie/Cristine Jungo/poster/17Schlusskritik.jpg" muted playsinline preload="metadata" tabindex="-1"></video></a>
+        <a class="status-item" href="#s2" style="--i:1" title="Schlusskritik"><video src="../Assets/Cristine%20Jungo/statisch/2017_schlusskritik2.mp4#t=0.1" poster="../Assets Kopie/Cristine Jungo/poster/FS17_schlusskritiken.jpg" muted playsinline preload="metadata" tabindex="-1"></video></a>
+        <a class="status-item" href="#s3" style="--i:2" title="Summer School Ticino"><video src="../Assets/Cristine%20Jungo/statisch/2022_Summer%20School%20Ticino.mp4#t=0.1" poster="../Assets Kopie/Cristine Jungo/poster/Plakatgif_ticino.jpg" muted playsinline preload="metadata" tabindex="-1"></video></a>
+        <a class="status-item" href="#s4" style="--i:3" title="Zeitreise"><video src="../Assets/Cristine%20Jungo/bewegt/2023_Zeitreise.mp4#t=0.1" poster="../Assets Kopie/Cristine Jungo/poster/littlepipes_crij.jpg" muted playsinline preload="metadata" tabindex="-1"></video></a>
+        <a class="status-item" href="#s5" style="--i:4" title="Karten"><video src="../Assets/Cristine%20Jungo/dynamisch/animation_Karten.mp4#t=0.1" poster="../Assets Kopie/Cristine Jungo/poster/animation_Karten.jpg" muted playsinline preload="metadata" tabindex="-1"></video></a>
+        <a class="status-item" href="#s6" style="--i:5" title="Lotha"><video src="../Assets/Cristine%20Jungo/statisch/2024_Lotha.mp4#t=0.1" poster="../Assets Kopie/Cristine Jungo/poster/Plakat_Lotha_2.jpg" muted playsinline preload="metadata" tabindex="-1"></video></a>
+        <a class="status-item" href="#s7" style="--i:6" title="Gleina 1"><video src="../Assets/Cristine%20Jungo/filmisch/%3F_Gleina1.mp4#t=0.1" poster="../Assets Kopie/Cristine Jungo/poster/Bildschirmaufnahme 2026-11-23 um 14.53.00.jpg" muted playsinline preload="metadata" tabindex="-1"></video></a>
+        <a class="status-item" href="#s8" style="--i:7" title="Gleina 2"><video src="../Assets/Cristine%20Jungo/filmisch/%3F_Gleina2.mp4#t=0.1" poster="../Assets Kopie/Cristine Jungo/poster/Bildschirmaufnahme 2026-11-23 um 14.53.56.jpg" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    </nav>
+    <div class="video-sequence">
+        <section class="video-slide statisch" id="s1"><div class="video-wrap">
+            <video src="../Assets/Cristine%20Jungo/statisch/2017_Schlusskritik.mp4" poster="../Assets Kopie/Cristine Jungo/poster/17Schlusskritik.jpg" autoplay muted loop playsinline></video>
+            <div class="caption caption-right"><p class="caption-jahr">2017</p><p class="caption-titel">Schlusskritik</p></div>
+        </div></section>
+        <section class="video-slide statisch" id="s2"><div class="video-wrap">
+            <video src="../Assets/Cristine%20Jungo/statisch/2017_schlusskritik2.mp4" poster="../Assets Kopie/Cristine Jungo/poster/FS17_schlusskritiken.jpg" autoplay muted loop playsinline></video>
+            <div class="caption caption-left"><p class="caption-jahr">2017</p><p class="caption-titel">Schlusskritik</p></div>
+        </div></section>
+        <section class="video-slide statisch" id="s3"><div class="video-wrap">
+            <video src="../Assets/Cristine%20Jungo/statisch/2022_Summer%20School%20Ticino.mp4" poster="../Assets Kopie/Cristine Jungo/poster/Plakatgif_ticino.jpg" autoplay muted loop playsinline></video>
+            <div class="caption caption-right"><p class="caption-jahr">2022</p><p class="caption-titel">Summer School Ticino</p></div>
+        </div></section>
+        <section class="video-slide bewegt" id="s4"><div class="video-wrap">
+            <video src="../Assets/Cristine%20Jungo/bewegt/2023_Zeitreise.mp4" poster="../Assets Kopie/Cristine Jungo/poster/littlepipes_crij.jpg" autoplay muted loop playsinline></video>
+            <div class="caption caption-left"><p class="caption-jahr">2023</p><p class="caption-titel">Zeitreise</p></div>
+        </div></section>
+        <section class="video-slide dynamisch" id="s5"><div class="video-wrap">
+            <video src="../Assets/Cristine%20Jungo/dynamisch/animation_Karten.mp4" poster="../Assets Kopie/Cristine Jungo/poster/animation_Karten.jpg" autoplay muted loop playsinline></video>
+            <div class="caption caption-right"><p class="caption-titel">Karten</p></div>
+        </div></section>
+        <section class="video-slide statisch" id="s6"><div class="video-wrap">
+            <video src="../Assets/Cristine%20Jungo/statisch/2024_Lotha.mp4" poster="../Assets Kopie/Cristine Jungo/poster/Plakat_Lotha_2.jpg" autoplay muted loop playsinline></video>
+            <div class="caption caption-left"><p class="caption-jahr">2024</p><p class="caption-titel">Lotha</p></div>
+        </div></section>
+        <section class="video-slide filmisch" id="s7"><div class="video-wrap">
+            <video src="../Assets/Cristine%20Jungo/filmisch/%3F_Gleina1.mp4" poster="../Assets Kopie/Cristine Jungo/poster/Bildschirmaufnahme 2026-11-23 um 14.53.00.jpg" autoplay muted loop playsinline></video>
+            <div class="caption caption-right"><p class="caption-titel">Gleina 1</p></div>
+        </div></section>
+        <section class="video-slide filmisch" id="s8"><div class="video-wrap">
+            <video src="../Assets/Cristine%20Jungo/filmisch/%3F_Gleina2.mp4" poster="../Assets Kopie/Cristine Jungo/poster/Bildschirmaufnahme 2026-11-23 um 14.53.56.jpg" autoplay muted loop playsinline></video>
+            <div class="caption caption-left"><p class="caption-titel">Gleina 2</p></div>
+        </div></section>
+    </div>
+    <div class="people">
+        <div class="person"><h2>Aimée Lavignac</h2></div><div class="person"><h2>Alessio Borando</h2></div><div class="person"><h2>Alessio Rattazzi</h2></div><div class="person"><h2>Amadeus Waltenspühl</h2></div>
+        <div class="person"><h2>Anastasia Temirkhan</h2></div><div class="person"><h2>Annik Troxler</h2></div><div class="person"><h2>Anthony Velen</h2></div><div class="person"><h2>Atelierpol</h2></div>
+        <div class="person"><h2>Balmer Hählen</h2></div><div class="person"><h2>Benoit Brun</h2></div><div class="person"><h2>Berger &amp; Co</h2></div><div class="person"><h2>Bergerberg</h2></div>
+        <div class="person"><h2>Büro Fax</h2></div><div class="person"><h2>Burodestruct</h2></div><div class="person"><h2>Cécile+Roger</h2></div><div class="person"><h2>Claudia Basel</h2></div>
+        <div class="person"><h2><a href="CristineJungo.html" aria-current="page">Cristine Jungo</a></h2></div><div class="person"><h2>Dafi Kühne</h2></div><div class="person"><h2>Daniel Peter</h2></div><div class="person"><h2>Data Orbit</h2></div>
+        <div class="person"><h2>Emphase</h2></div><div class="person"><h2>Erich Brechbühl</h2></div><div class="person"><h2>ertdfgcvb</h2></div><div class="person"><h2>Johnson:Kingston</h2></div>
+        <div class="person"><h2>Josh Schaub</h2></div><div class="person"><h2>Juuni</h2></div><div class="person"><h2>Kaspar Allenbach</h2></div><div class="person"><h2>Kenny Brandenberger</h2></div>
+        <div class="person"><h2>Lea Hardy</h2></div><div class="person"><h2>Leander Eisenmann</h2></div><div class="person"><h2>Luciano Baragliola</h2></div><div class="person"><h2>Ludovig Balland</h2></div>
+        <div class="person"><h2>Markus Kraft</h2></div><div class="person"><h2>Martin Woodtli</h2></div><div class="person"><h2>Maximilien Pellegrini</h2></div><div class="person"><h2>Michael Speranza</h2></div>
+        <div class="person"><h2>Pasquale Herren</h2></div><div class="person"><h2>Präsens Büro</h2></div><div class="person"><h2>Raffinerie</h2></div><div class="person"><h2>Raphaela Häfliger</h2></div>
+        <div class="person"><h2>Robin Eberwein</h2></div><div class="person"><h2>Salzmann Gertsch</h2></div><div class="person"><h2>Sam Steiner</h2></div><div class="person"><h2>Skaladesign</h2></div>
+        <div class="person"><h2>Steiner Grafik</h2></div><div class="person"><h2>Studio Bollo</h2></div><div class="person"><h2>Studio Enen</h2></div><div class="person"><h2>Studio Kollygujer</h2></div>
+        <div class="person"><h2>Studio Laurenz Brunner</h2></div><div class="person"><h2>Studio Nicolas Schaltegger</h2></div><div class="person"><h2>Studio Silvan Lanz</h2></div><div class="person"><h2>Studio 11x1</h2></div>
+        <div class="person"><h2>Studio Feixen</h2></div><div class="person"><h2>Supero</h2></div><div class="person"><h2>Tristesse</h2></div><div class="person"><h2>Unstated International</h2></div>
+        <div class="person"><h2>Valentin Bonzon</h2></div><div class="person"><h2>Weplaydesign</h2></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

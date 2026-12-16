@@ -1,0 +1,1251 @@
+
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erich Brechbühl</title>
+    <link rel="stylesheet" href="einzelseiten-künstler.css">
+<link rel="stylesheet" href="../transition.css">
+<link rel="stylesheet" href="../header.css">
+
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://use.typekit.net/zay3aat.css">
+
+    <script src="../transition.js"></script>
+    <style>
+        /* Seitenwechsel.
+   Bei jedem Wechsel: ausblenden (erste 25 % des Übergangs), unsichtbar
+   die Seite tauschen, dann auf der neuen Seite einblenden. */
+@keyframes status-seite {
+
+    /* Leiste links, voll sichtbar */
+    3.5714%, 10.7143%, 32.1429%, 39.2857%, 53.5714%,
+    60.7143%, 71.4286%, 85.7143%, 92.8571% {
+        opacity: 1;
+        transform: translate(0px, -50%);
+    }
+
+    /* Leiste rechts, voll sichtbar */
+    0%, 7.1429%, 14.2857%, 28.5714%, 42.8571%, 50%, 64.2857%,
+    67.8571%, 75%, 82.1429%, 89.2857%, 96.4286%, 100% {
+        opacity: 1;
+        transform: translate(var(--rechts), -50%);
+    }
+
+    /* Unsichtbar, noch links (Ausblenden fertig) */
+    4.4643%, 11.6071%, 40.1786%, 61.6071%, 72.3214%, 86.6071%, 93.75%,
+    /* Unsichtbar, schon links (Einblenden beginnt) */
+    1.0714%, 8.2143%, 29.6429%, 51.0714%, 68.9286%, 83.2143%, 90.3571% {
+        opacity: 0;
+        transform: translate(0px, -50%);
+    }
+
+    /* Unsichtbar, noch rechts (Ausblenden fertig) */
+    0.8929%, 8.0357%, 29.4643%, 50.8929%, 68.75%, 83.0357%, 90.1786%,
+    /* Unsichtbar, schon rechts (Einblenden beginnt) */
+    4.6429%, 11.7857%, 40.3571%, 61.7857%, 72.5%, 86.7857%, 93.9286% {
+        opacity: 0;
+        transform: translate(var(--rechts), -50%);
+    }
+}
+
+/* Falls ein Browser keine Scroll-Animationen kann */
+@supports not (animation-timeline: scroll()) {
+    .status-item { opacity: 0.6; }
+}
+
+@media (max-width: 600px) {
+    .status { --hoehe: 70svh; --rand: 6px; }
+}
+    </style>
+</head>
+
+<body>
+
+
+
+<div class="header">
+    <a href="../home.html">Mova</a>
+    <a href="../Index.html">Index</a>
+     <a href="../about.html">About</a>
+</div>
+
+
+<nav class="status" aria-label="Übersicht aller Plakate">
+    <a class="status-item" href="#s1"  style="--i:0"  title="Mitmacht"><video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/1_Mitmacht.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s2"  style="--i:1"  title="Städtlimärt Sempach"><video src="../Assets/Erich_Brechbu%CC%88hl/dynamisch/2_Sta%CC%88dtlima%CC%88rt%20Sempach.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s3"  style="--i:2"  title="Alpi tanzt"><video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/3_Alpi%20tanzt.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s4"  style="--i:3"  title="The Village in Heaven"><video src="../Assets/Erich_Brechbu%CC%88hl/dynamisch/4_The%20Village%20in%20Heaven.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s5"  style="--i:4"  title="Securing culture and sport"><video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/5_Securing%20culture%20and%20sport%20.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s6"  style="--i:5"  title="Neubad Kilbi"><video src="../Assets/Erich_Brechbu%CC%88hl/statisch/6_Neubad%20Kilbi.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s7"  style="--i:6"  title="Mitmacht Kopie"><video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/7_Mitmacht%20Kopie.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s8"  style="--i:7"  title="Tinguely"><video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/8_Tinguely.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s9"  style="--i:8"  title="Innerschweizer Filmpreis"><video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/9_Innerschwizerfilmpreos.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s10" style="--i:9"  title="The cosmonauts last message"><video src="../Assets/Erich_Brechbu%CC%88hl/dynamisch/10_The%20cosmonauts%20last%20message%20.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s11" style="--i:10" title="Kielerwoche"><video src="../Assets/Erich_Brechbu%CC%88hl/dynamisch/11_Kielerwoche.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s12" style="--i:11" title="Weltformat"><video src="../Assets/Erich_Brechbu%CC%88hl/dynamisch/12_Weltformat.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s13" style="--i:12" title="Neubad"><video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/13_Neubad.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s14" style="--i:13" title="Collectomania"><video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/14_Collectomania.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s15" style="--i:14" title="Frederik"><video src="../Assets/Erich_Brechbu%CC%88hl/statisch/15_Frederik.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s16" style="--i:15" title="Door Open Door Closed"><video src="../Assets/Erich_Brechbu%CC%88hl/dynamisch/16_Tu%CC%88r%20auf%20tu%CC%88r%20zu%20.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s17" style="--i:16" title="Innerschweizer Filmpreis"><video src="../Assets/Erich_Brechbu%CC%88hl/dynamisch/17_Innerschweizer%20filmpreis%202021.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s18" style="--i:17" title="Niemerchond Festival"><video src="../Assets/Erich_Brechbu%CC%88hl/dynamisch/18_Niemerchond%20Festival.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s19" style="--i:18" title="The Notwist"><video src="../Assets/Erich_Brechbu%CC%88hl/statisch/19_The%20Notwist.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s20" style="--i:19" title="Perplex"><video src="../Assets/Erich_Brechbu%CC%88hl/statisch/20_Perplex.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s21" style="--i:20" title="Innerschweizer Filmpreis"><video src="../Assets/Erich_Brechbu%CC%88hl/dynamisch/21_innerschweizer%20filmpreis%202019.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s22" style="--i:21" title="Mastermix"><video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/22_Mastermix.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s23" style="--i:22" title="20 Jahre im Schtei"><video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/23_Im%20Schtei.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s24" style="--i:23" title="Open Club Day"><video src="../Assets/Erich_Brechbu%CC%88hl/statisch/24_Open%20Club%20Day.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s25" style="--i:24" title="A few messages to space"><video src="../Assets/Erich_Brechbu%CC%88hl/dynamisch/25_Theater%20Poster.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s26" style="--i:25" title="Be Water"><video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/26_Be%20Water.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s27" style="--i:26" title="Pilatus"><video src="../Assets/Erich_Brechbu%CC%88hl/filmisch/27_Pilatus.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s28" style="--i:27" title="Welcome to Lucern"><video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/28_Welcome%20to%20Lucern%20.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+    <a class="status-item" href="#s29" style="--i:28" title="Sommernachtstraum"><video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/29_Sommernachtstraum%20.mp4#t=0.1" muted playsinline preload="metadata" tabindex="-1"></video></a>
+</nav>
+
+
+
+
+<div class="video-sequence">
+    <section class="video-slide bewegt" id="s1">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/1_Mitmacht.mp4" autoplay muted loop playsinline></video>
+           
+            <div class="caption caption-right">
+                 <p class="caption-jahr" >2026</p>
+                <p class="caption-titel">Mitmacht</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide dynamisch" id="s2">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/dynamisch/2_Sta%CC%88dtlima%CC%88rt%20Sempach.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-left">
+                <p class="caption-jahr" >2026</p>
+                <p class="caption-titel">Städtlimärt Sempach</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide bewegt" id="s3">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/3_Alpi%20tanzt.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-right">
+                <p class="caption-jahr" >2026</p>
+                <p class="caption-titel">Alpi tanzt</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide dynamisch" id="s4">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/dynamisch/4_The%20Village%20in%20Heaven.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-left">
+                <p class="caption-jahr" >2026</p>
+                <p class="caption-titel">The Village in Heaven</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide bewegt" id="s5">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/5_Securing%20culture%20and%20sport%20.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-right">
+                <p class="caption-jahr" >2026</p>
+                <p class="caption-titel">Securing culture and sport</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide statisch" id="s6">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/statisch/6_Neubad%20Kilbi.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-right">
+                <p class="caption-jahr" >2025</p>
+                <p class="caption-titel">Neubad Kilbi</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide bewegt" id="s7">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/7_Mitmacht%20Kopie.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-right">
+                <p class="caption-jahr" >2025</p>
+                <p class="caption-titel">Mitmacht</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide bewegt" id="s8">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/8_Tinguely.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-right">
+                <p class="caption-jahr" >2025</p>
+                <p class="caption-titel">Tinguely</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide bewegt" id="s9"> 
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/9_Innerschwizerfilmpreos.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-right">
+                <p class="caption-jahr" >2025</p>
+                <p class="caption-titel">Innerschweizer Filmpreis</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide dynamisch" id="s10">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/dynamisch/10_The%20cosmonauts%20last%20message%20.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-left">
+                <p class="caption-jahr" >2023</p>
+                <p class="caption-titel">The cosmonauts last message</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide dynamisch" id="s11">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/dynamisch/11_Kielerwoche.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-left">
+                <p class="caption-jahr" >2022</p>
+                <p class="caption-titel">Kielerwoche</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide dynamisch" id="s12">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/dynamisch/12_Weltformat.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-left">
+                <p class="caption-jahr" >2022</p>
+                <p class="caption-titel">Weltformat</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide bewegt" id="s13">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/13_Neubad.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-right">
+                <p class="caption-jahr" >2022</p>
+                <p class="caption-titel">Neubad</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide bewegt" id="s14">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/14_Collectomania.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-right">
+                <p class="caption-jahr" >2022</p>
+                <p class="caption-titel">Collectomania</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide statisch" id="s15">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/statisch/15_Frederik.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-right">
+                <p class="caption-jahr" >2021</p>
+                <p class="caption-titel">Frederik</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide dynamisch" id="s16">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/dynamisch/16_Tu%CC%88r%20auf%20tu%CC%88r%20zu%20.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-left">
+                <p class="caption-jahr" >2021</p>
+                <p class="caption-titel">Door Open Door Closed</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide dynamisch" id="s17">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/dynamisch/17_Innerschweizer%20filmpreis%202021.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-left">
+                <p class="caption-jahr" >2021</p>
+                <p class="caption-titel">Innerschweizer Filmpreis</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide dynamisch" id="s18">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/dynamisch/18_Niemerchond%20Festival.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-left">
+                <p class="caption-jahr" >2020</p>
+                <p class="caption-titel">Niemerchond Festival</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide statisch" id="s19">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/statisch/19_The%20Notwist.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-right">
+                <p class="caption-jahr" >2019</p>
+                <p class="caption-titel">The Notwist</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide statisch" id="s20">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/statisch/20_Perplex.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-right">
+                <p class="caption-jahr" >2019</p>
+                <p class="caption-titel">Perplex</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide dynamisch" id="s21">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/dynamisch/21_innerschweizer%20filmpreis%202019.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-left">
+                <p class="caption-jahr" >2019</p>
+                <p class="caption-titel">Innerschweizer Filmpreis</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide bewegt" id="s22">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/22_Mastermix.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-right">
+                <p class="caption-jahr" >2018</p>
+                <p class="caption-titel">Mastermix</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide bewegt" id="s23">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/23_Im%20Schtei.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-right">
+                <p class="caption-jahr" >2017</p>
+                <p class="caption-titel">20 Jahre im Schtei</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide statisch" id="s24">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/statisch/24_Open%20Club%20Day.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-right">
+                <p class="caption-jahr" >2017</p>
+                <p class="caption-titel">Open Club Day</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide dynamisch" id="s25">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/dynamisch/25_Theater%20Poster.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-left">
+                <p class="caption-jahr" >2016</p>
+                <p class="caption-titel">A few messages to space</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide bewegt" id="s26">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/26_Be%20Water.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-right">
+                <p class="caption-jahr" >2016</p>
+                <p class="caption-titel">Be Water</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide filmisch" id="s27">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/filmisch/27_Pilatus.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-left">
+                <p class="caption-jahr" >2015</p>
+                <p class="caption-titel">Pilatus</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide bewegt" id="s28">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/28_Welcome%20to%20Lucern%20.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-right">
+                <p class="caption-jahr" >2015</p>
+                <p class="caption-titel">Welcome to Lucern</p>
+                <p class="mitwirkende"><a href="JoshSchaub.html">Josh Schaub</a></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="video-slide bewegt" id="s29">
+        <div class="video-wrap">
+            <video src="../Assets/Erich_Brechbu%CC%88hl/bewegt/29_Sommernachtstraum%20.mp4" autoplay muted loop playsinline></video>
+            <div class="caption caption-right">
+                <p class="caption-jahr" >2014</p>
+                <p class="caption-titel">Sommernachtstraum</p>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+
+
+<div class="people">
+<div class="person">
+    <h2>Aimée Lavignac</h2>
+
+    <div class="videos">
+
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+   
+</div>
+</div>
+
+<div class="person">
+    <h2>Alessio Borando</h2>
+
+    <div class="videos">
+ <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+
+            </div>
+</div>
+
+<div class="person">
+    <h2>Alessio Rattazzi</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+            
+    </div>
+    
+</div>
+
+<div class="person">
+    <h2>Amadeus Waltenspühl</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>Anastasia Temirkhan</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+         
+    </div>
+    
+</div>
+
+<div class="person">
+    <h2>Annik Troxler</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+   
+    </div>
+    
+</div>
+
+<div class="person">
+    <h2>Anthony Velen</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+         
+    </div>
+    
+</div>
+
+<div class="person">
+    <h2>Atelierpol</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+       
+    </div>
+    
+</div>
+
+
+
+<div class="person">
+    <h2>Balmer Hählen</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>Benoit Brun</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+         
+    </div>
+    
+</div>
+
+<div class="person">
+    <h2>Berger & Co</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+         
+    </div>
+    
+</div>
+
+<div class="person">
+    <h2>Bergerberg</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+         
+    </div>
+    
+</div>
+
+<div class="person">
+    <h2>Büro Fax</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+         
+    </div>
+    
+</div>
+
+<div class="person">
+    <h2>Burodestruct</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+<div class="person">
+    <h2>Cécile+Roger</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+         
+    </div>
+    
+</div>
+
+<div class="person">
+    <h2>Claudia Basel</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+         
+    </div>
+    
+</div>
+
+<div class="person">
+    <h2>Cristine Jungo</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+         
+        </div>
+
+    </div>
+    
+
+
+
+<div class="person">
+    <h2>Dafi Kühne</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+         
+        
+ </div>
+    </div>
+    
+
+
+<div class="person">
+    <h2>Daniel Peter</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+        
+
+    </div>
+     </div>
+
+
+     <div class="person">
+    <h2>Data Orbit</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+         
+    </div>
+    
+</div>
+
+     <div class="person">
+    <h2>Emphase</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+         
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>  
+       <a href="Künstler-einzelseiten/Erichbrechbuehl.html" aria-current="page">Erich Brechbühl</a>
+    </h2>
+
+ <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+   
+
+</div>
+
+
+   
+
+
+<div class="person">
+    <h2>ertdfgcvb</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>Johnson:Kingston</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>
+        Josh Schaub
+    </h2>
+
+    <div class="videos">
+        <div class="statisch"></div>
+        <div class="bewegt"></div>
+        <div class="dynamisch"></div>
+        <div class="filmisch"></div>
+    </div>
+</div>
+
+
+<div class="person">
+    <h2>Juuni</h2>
+
+     <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+<div class="person">
+    <h2>Kaspar Allenbach</h2>
+
+      <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>Kenny Brandenberger</h2>
+
+     <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>Lea Hardy</h2>
+  <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>Leander Eisenmann</h2>
+
+     <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>Luciano Baragliola</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>Ludovig Balland</h2>
+
+      <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+
+<div class="person">
+    <h2>Markus Kraft</h2>
+
+      <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>Martin Woodtli</h2>
+
+     <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>Maximilien Pellegrini</h2>
+
+     <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>Michael Speranza</h2>
+
+      <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+
+<div class="person">
+    <h2>Pasquale Herren</h2>
+  <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>Präsens Büro</h2>
+
+     <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+
+<div class="person">
+    <h2>Raffinerie</h2>
+
+      <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+<div class="person">
+    <h2>Raphaela Häfliger</h2>
+  <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+
+<div class="person">
+    <h2>Robin Eberwein</h2>
+
+     <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+
+
+<div class="person">
+    <h2>Salzmann Gertsch</h2>
+
+      <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>Sam Steiner</h2>
+
+      <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>Skaladesign</h2>
+
+     <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+
+
+       
+             
+        
+    
+</div>
+
+
+
+<div class="person">
+    <h2>Steiner Grafik</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>Studio Bollo</h2>
+
+      <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+
+
+    
+</div>
+
+
+<div class="person">
+    <h2>Studio Enen</h2>
+
+
+  <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>Studio Kollygujer</h2>
+
+    <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+    
+</div></div>
+
+
+
+<div class="person">
+    <h2>Studio Laurenz Brunner</h2>
+
+      <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>Studio Nicolas Schaltegger</h2>
+
+      <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>Studio Silvan Lanz</h2>
+
+     <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>Studio 11x1</h2>
+
+      <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+
+
+
+
+
+<div class="person">
+    <h2>Studio Feixen</h2>
+
+     <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+
+
+<div class="person">
+    <h2>Supero</h2>
+
+      <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+
+<div class="person">
+    <h2>Tristesse</h2>
+
+     <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+</div>
+
+
+
+<div class="person">
+    <h2>Unstated International</h2>
+
+      <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+</div>
+
+
+<div class="person">
+    <h2>Valentin Bonzon</h2>
+
+      <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+<div class="person">
+    <h2>Weplaydesign</h2>
+
+      <div class="videos">
+         <div class="statisch"></div> 
+        <div class="bewegt"></div> 
+        <div class="dynamisch"></div> 
+        <div class="filmisch"></div>
+        
+    </div>
+    
+</div>
+
+
+
+
+
+
+
+
+
+
+<script src="script.js"></script>
+
+
+
+
+
+</body>
+</html>

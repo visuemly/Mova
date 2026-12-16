@@ -1,0 +1,250 @@
+html,
+body {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+
+    font-size: clamp(8px, 2.5vw, 35px); /* Dynamische Schriftgröße basierend auf der Viewport-Breite: clamp(MINIMUM, DYNAMISCH, MAXIMUM) */
+}
+
+body {
+    overflow: hidden;
+    /* font-family: 'Barlow', 'black'; */
+    font-family: "dico-mono", mono;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 35.4px;
+}
+
+h2 {
+    margin: 0;
+    padding-top: 2px;
+}
+
+/* LINKS */
+
+a:link,
+a:visited {
+    color: #000;
+    text-decoration: none;
+}
+
+a:hover,
+a:active {
+    color: #00000089;
+}
+
+/* HEADER */
+
+.header {
+    font-family: "dico-mono", mono;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 18px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    padding: 0;
+
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    align-items: center;
+
+    background: transparent;
+    width: 100%;
+    box-sizing: border-box;
+    transform: translateY(4vh);
+    z-index: 1;
+}
+
+/* GESAMTANORDNUNG
+   Zwei gleich breite Spalten, zwei gleich hohe Zeilen.
+   Dazwischen bleibt in der Mitte eine weisse Gasse (--mitte), in der der
+   Hover-Text erscheint. Die Gasse ist in rem angegeben und skaliert damit
+   mit der Schriftgröße der Caption (max. 12em von 0.5rem = 6rem Breite).
+   Breiter/schmaler: einfach --mitte ändern. */
+.videos-gesamt {
+    --mitte: 8rem;
+
+    position: fixed;
+    inset: 0;
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+
+    gap: 30px var(--mitte);   /* Zeilenabstand | Spaltenabstand = weisse Mitte */
+
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* BLOCKSATZ FÜR POSTER
+   Jede Kategorie füllt ihre Spalte komplett aus (gleich breit).
+   Die Poster sind inline-block und werden wie Text im Blocksatz gesetzt:
+   text-align + text-align-last: justify → jede Zeile (auch die letzte)
+   läuft links und rechts bündig, nur die Abstände variieren.
+
+   font-size / word-spacing steuern den MINDESTABSTAND zwischen Postern.
+   line-height: 0 verhindert, dass die Schrift die Zeilenhöhe aufbläht. */
+.videos-gesamt > section {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    height: auto;          /* Höhe = Inhalt, Position über align-self (siehe unten) */
+
+    min-width: 0;
+    min-height: 0;
+
+    overflow: visible;
+
+    font-size: 8px;
+    line-height: 0;
+    word-spacing: 2px;
+
+    text-align: justify;
+    text-align-last: justify;
+}
+
+.videos-gesamt video {
+    display: block;
+    height: 6.8vh;
+    width: auto;
+    max-width: 100%;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+.video-item {
+    position: relative;
+    z-index: 1;
+
+    display: inline-block;
+    vertical-align: top;
+    margin-bottom: 5px;    /* Abstand zwischen den Zeilen */
+
+    color: inherit; 
+
+    /* Beim Verlassen bleibt das Video vorne, bis es fertig geschrumpft ist.
+       Die Zeit muss zur Rück-Dauer des Videos passen (hier 0.2s). */
+    transition: z-index 0s 0.2s;
+}
+
+.video-item video {
+    transition: transform 0.3s ease;
+}
+
+/* HOVER-CAPTION
+   Setzt alles zurück, was von den Sektionen vererbt wird. */
+
+.hover-caption {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: max-content;
+    max-width: 12em;
+
+    direction: ltr;
+    text-align: center;
+    text-align-last: auto;
+    word-spacing: normal;
+
+    color: #000000;
+    font-size: 0.5rem;
+    font-weight: 300;
+    line-height: 1.2;
+
+    opacity: 0;
+    transition: opacity 0.6s ease-in-out;
+
+    pointer-events: none;
+    z-index: 100;
+}
+
+.hover-caption span {
+    display: block;
+}
+
+.hover-caption .caption-titel {
+    font-weight: 600;
+}
+
+.hover-caption .caption-kategorie {
+    margin-top: 1em;
+    font-weight: 300;
+    font-style: italic;
+}
+
+.video-item:hover .hover-caption {
+    opacity: 1;
+}
+
+/* Zoom beim Hover */
+.video-item:hover { z-index: 100; transition-delay: 0s; }
+.video-item video { will-change: transform; transition: transform 0.2s ease-out; }
+.video-item:hover video { transform: scale(4); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.statisch  .video-item video { transform-origin: left top; }
+.dynamisch .video-item video { transform-origin: right top; }
+.bewegt    .video-item video { transform-origin: left bottom; }
+.filmisch  .video-item video { transform-origin: right bottom; }
+
+
+/* ---------- DIE VIER KATEGORIEN ----------
+   Alle gleich breit. Oben = klebt oben in der Zelle,
+   unten = klebt unten in der Zelle (wie bisher).
+   direction: rtl = Poster füllen von rechts nach links (wie row-reverse). */
+
+/* oben links */
+.statisch {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: start;
+}
+
+
+/* oben rechts */
+.videos-gesamt > .dynamisch {
+    --dynamisch-breite: 90%;
+
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    justify-self: end;
+    direction: rtl;
+
+    width: var(--dynamisch-breite);
+}
+
+/* unten links */
+.bewegt {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+    margin-bottom: -5px;   /* gleicht den Zeilenabstand der letzten Zeile aus */
+}
+
+/* unten rechts
+   Nur halb so breit wie die anderen Kategorien, sitzt in der rechten unteren Ecke.
+   Dadurch brechen die Poster in zwei kürzere Reihen um (beide bündig).
+   Breite anpassen: --filmisch-breite (z.B. 55% falls es 3 Reihen werden,
+   45% falls es noch zu locker ist). Auf der anderen Seite (zur Mitte hin):
+   justify-self: start statt end. */
+.videos-gesamt > .filmisch {
+    --filmisch-breite: 60%;
+
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    justify-self: end;
+    width: var(--filmisch-breite);
+    margin-bottom: -5px;
+    direction: rtl;
+}

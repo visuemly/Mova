@@ -1,0 +1,486 @@
+
+:root {
+    --header-hoehe: 55px;
+}
+
+/* ALLGEMEIN */
+
+
+html::-webkit-scrollbar {
+    display: none;                  /* Chrome, Safari, Edge */
+}
+
+
+
+html {
+
+       scrollbar-width: none;          /* Firefox */
+    -ms-overflow-style: none;       /* alter Edge */
+    margin: 0;
+    padding: 0;
+    overflow-x: clip;      /* statt hidden */
+    overflow-y: scroll;
+    font-family: 'Barlow', sans-serif;
+   
+   
+   
+font-family: bc-novatica-cyr, sans-serif;
+font-weight: 600;
+font-style: normal;
+    font-size: 35.4px;
+   
+
+    font-size: clamp(8px, 2.5vw, 35px); /* Dynamische Schriftgröße basierend auf der Viewport-Breite    font-size: clamp(MINIMUM, DYNAMISCH, MAXIMUM) */
+
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+html:has(.status-item:target) {
+    scroll-behavior: auto;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    
+}
+
+
+/* KÜNSTLERNAMEN */
+
+h2 {
+  margin-top: 0;
+    margin-bottom: 0;
+    
+    
+
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+
+
+/* LINKS */
+
+a:link, a:visited {
+    color: #000000;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover, a:active {
+    color: #00000089;
+    text-decoration: none;
+}
+
+
+/* HEADER */
+
+
+.header {
+
+font-family: "dico-mono", mono;
+font-weight: 400;
+font-style: normal;
+
+
+    font-size: 18px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    padding: 0px;
+    padding-bottom: 0px;
+
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    align-items: center;
+
+    background: transparent;
+    width: 100%;
+    box-sizing: border-box;
+ transform: translateY(4vh);
+    z-index: 1;
+}
+
+/* KÜNSTLER – Name fix in der Mitte, wie ein Hintergrund */
+
+
+
+
+.people {
+    display: block;
+    box-sizing: border-box;
+
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    align-content: center;
+    justify-content: center;
+   
+  
+     position: fixed;
+     text-align: center;
+}
+
+    
+   
+   
+
+
+
+.person {
+    display: inline;
+    position: relative;
+    margin-right: 15px;
+    transition: opacity 0.3s ease;
+}
+
+/* Alle Namen unsichtbar, nehmen aber weiter Platz ein */
+.person h2 {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    line-height: 1;
+   visibility: hidden;
+    pointer-events: none;
+
+
+}
+
+/* Macht das die hauptperson immer  immer sichtbar bleibt */
+.person:has(a[aria-current="page"]) h2 {  /* aria-current="page" ist das Attribut, das den aktuellen Link markiert */
+    visibility: visible;
+    pointer-events: auto;
+}
+
+.person:has(a[aria-current="page"]) h2 a,
+.person:has(a[aria-current="page"]) h2 a:hover {
+    color: #000000;
+    opacity: 0.3;
+}
+
+.person .videos {
+    display: none;
+}
+
+/* VIDEOS */
+
+.video-sequence {
+    position: absolute;
+    width: 100%;
+    pointer-events: none;
+}
+
+.video-slide {
+    height: 100vh;
+    height: 100svh;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+
+    view-timeline-name: --slide;
+}
+
+.video-slide video {
+    position: fixed;
+    z-index: 2;
+    
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    display: block;
+    margin: 0;
+
+    animation: video-slide linear both;
+    animation-timeline: --slide;
+}
+
+@keyframes video-slide {
+    entry 0%   { opacity: 0; visibility: hidden; }
+    entry 100% { opacity: 1; visibility: visible; }
+    exit 0%    { opacity: 1; visibility: visible; }
+    exit 25%   { opacity: 0; visibility: hidden; }
+    exit 100%  { opacity: 0; visibility: hidden; }
+}
+
+
+
+
+
+/* Wrapper: über die ganze Breite, enthält das Video auf einer Seite.
+   Die Unterschrift wird davon unabhängig in die Fenstermitte gesetzt. */
+.video-wrap {
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;   /* Video links */
+    align-items: flex-start;
+
+    box-sizing: border-box;
+
+    animation: video-slide linear both;
+    animation-timeline: --slide;
+}
+
+/* Video im Wrapper: nicht mehr selbst fixed / animiert */
+.video-wrap video {
+   
+    position: static;
+    animation: none;
+    flex: none;
+
+    max-width: 45vw;
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* Unterschrift: immer genau in der Fenstermitte (waagrecht und senkrecht) */
+.caption {
+
+    font-family: "dico-mono", mono;
+font-weight: 400;
+font-style: normal;
+
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: max-content;
+    max-width: 12em;
+
+    font-size: 0.5rem;
+    font-weight: 300;
+    line-height: 1.2;
+    text-align: center;
+    pointer-events: auto;
+}
+
+.caption p {
+    margin: 0;
+}
+
+.caption-titel {
+    font-weight: 600;
+}
+
+/* alte Ausrichtungen: bewusst überschrieben, alles mittig */
+.caption-left,
+.caption-right { text-align: center; }
+
+/* STATISCH: Video oben links */
+.video-slide.statisch .video-wrap {
+    top: 0;
+}
+
+/* BEWEGT: Video unten links */
+.video-slide.bewegt .video-wrap {
+    bottom: 0;
+}
+
+/* DYNAMISCH: Video oben rechts */
+.video-slide.dynamisch .video-wrap {
+    top: 0;
+    justify-content: flex-end;
+}
+
+/* FILMISCH: Video unten rechts */
+.video-slide.filmisch .video-wrap {
+    bottom: 0;
+    justify-content: flex-end;
+}
+
+
+.mitwirkende a {
+    display: block;
+}
+
+
+/* STATUSLEISTE – Mini-Übersicht aller Plakate (nur CSS) */
+
+.status {
+    --hoehe: 80svh;       /* Gesamthöhe der Leiste */
+    --abstand: 3px;       /* Abstand zwischen den Mini-Plakaten */
+    --freiraum: 2rem;     /* Abstand von der Textmitte bis zum nächsten Plakat (oben und unten gleich) */
+
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+
+    /* Notlösung für Browser ohne sibling-count(): normale, zentrierte Spalte */
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    gap: var(--abstand);
+    align-items: center;
+}
+
+.status-item {
+    display: block;
+    opacity: 0.3;
+    height: 2.4svh;       /* Notlösung für Browser ohne sibling-count() */
+
+    animation: status-aktiv linear both;
+    animation-timeline: scroll(root block);
+}
+
+.status-item video {
+    display: block;
+    height: 100%;
+    width: auto;
+    aspect-ratio: auto 1 / 1.414;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+@supports (width: calc(sibling-count() * 1px)) {
+
+    /* Die Leiste ist nur noch ein Ankerpunkt in der Fenstermitte (Höhe 0).
+       Jedes Plakat positioniert sich selbst relativ zu dieser Mittellinie. */
+    .status {
+        display: block;
+        transform: none;
+    }
+
+    .status-item {
+        --n: sibling-count();
+        --idx: sibling-index();
+        --i: calc(var(--idx) - 1);
+
+        --u: round(down, var(--n) / 2, 1);     /* Plakate oberhalb der Mitte */
+        --o: calc(var(--n) - var(--u));        /* Plakate unterhalb (bei ungerader Anzahl eines mehr) */
+        --s: clamp(0, (var(--idx) - var(--u) - 0.5) * 2, 1);   /* 0 = obere Hälfte, 1 = untere Hälfte */
+
+        /* Die grössere Hälfte soll genau in die halbe Leistenhöhe passen */
+        --h: calc((var(--hoehe) / 2 - var(--freiraum) - (var(--o) - 1) * var(--abstand)) / var(--o));
+
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: var(--h);
+
+        /* Oben: Plakat endet bei -freiraum und baut sich nach oben auf.
+           Unten: Plakat beginnt bei +freiraum und baut sich nach unten auf. */
+        translate:
+            -50%
+            calc(
+                (var(--idx) - var(--u) - var(--s)) * (var(--h) + var(--abstand))
+                + (2 * var(--s) - 1) * var(--freiraum)
+                - (1 - var(--s)) * var(--h)
+            );
+
+        animation-range:
+            calc((var(--i) - 1) / (var(--n) - 1) * 100%)
+            calc((var(--i) + 0.25) / (var(--n) - 1) * 100%);
+    }
+
+    .status-item:first-child {
+        animation-name: status-aktiv-erste;
+        animation-range: 0% calc(0.25 / (var(--n) - 1) * 100%);
+    }
+
+    .status-item:last-child {
+        animation-name: status-aktiv-letzte;
+        animation-range: calc((var(--n) - 2) / (var(--n) - 1) * 100%) 100%;
+    }
+}
+
+
+@keyframes status-aktiv {
+    0%   { opacity: 0.3; }
+    80%  { opacity: 1; }    /* = Slide ist voll eingeblendet */
+    100% { opacity: 0.3; }  /* = 25 % nach dem Verlassen */
+}
+
+@keyframes status-aktiv-erste {
+    0%   { opacity: 1; }
+    100% { opacity: 0.3; }
+}
+
+@keyframes status-aktiv-letzte {
+    0%   { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+.status-item:only-child {
+    animation: none;
+    opacity: 1;
+}
+
+
+
+/* Während des Sprungs nur das Zielvideo zeigen */
+html.direkt-sprung .video-slide:not(.sprung-ziel) .video-wrap {
+    visibility: hidden !important;
+}
+
+html.direkt-sprung .video-slide:not(.sprung-ziel) .caption {
+    visibility: hidden !important;
+}
+
+
+
+
+.header > :first-child { anchor-name: --header-links; }
+.header > :last-child  { anchor-name: --header-rechts; }
+
+
+/* PFEILE: vorheriger / nächster Künstler */
+/* PFEILE: vorheriger / nächster Künstler */
+.kuenstler-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    transform: translateY(-4vh);
+
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+
+    font-family: "dico-mono", monospace;
+    font-weight: 300;
+    font-size: 20px;
+
+    color: #000000;
+    opacity: 0.3;
+
+    z-index: 10;
+    pointer-events: none;
+}
+
+
+/* Leiste etwas schmaler als der Header-Text, Pfeile rücken nach innen */
+@supports (left: anchor(--header-links left)) {
+    .kuenstler-nav {
+        --inset: 12px;   /* hier justieren: mehr = Pfeile näher beieinander */
+
+        left: calc(anchor(--header-links left) + var(--inset));
+        right: calc(anchor(--header-rechts right) + var(--inset));
+        width: auto;
+        justify-content: space-between;
+    }
+}
+
+.kuenstler-nav a {
+    pointer-events: auto;
+    padding: 0px 0;                       /* kein seitliches Padding, sonst sind die Pfeile eingerückt */
+}

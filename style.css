@@ -1,0 +1,147 @@
+/* ALLGEMEIN */
+
+html {
+    overflow-y: scroll;
+    font-family: bc-novatica-cyr, sans-serif;
+    font-weight: 100;
+    font-size: clamp(8px, 2.5vw, 35px); /* clamp(MINIMUM, DYNAMISCH, MAXIMUM) */
+}
+
+body {
+    margin: 0;
+}
+
+
+/* LINKS */
+
+a:link, a:visited {
+    color: #000000;
+    text-decoration: none;
+}
+
+
+/* HEADER */
+
+.header {
+    font-family: "dico-mono", monospace;
+    font-weight: 400;
+    font-size: 18px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+    transform: translateY(4vh);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+
+/* KÜNSTLER */
+
+.people {
+    position: fixed;
+    width: 100%;
+    height: 100dvh;
+    overflow: hidden;
+    align-content: center;
+    text-align: center;
+}
+
+.person {
+    display: inline;
+    margin-right: 15px;
+    transition: opacity 0.3s ease;
+}
+
+.person h2 {
+    display: inline;
+    margin: 0;
+    line-height: 1;
+}
+
+.person:not(:hover) {
+    opacity: 0.3;
+}
+
+
+/* VIDEOS */
+
+.videos {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+    position: fixed;
+    pointer-events: none;
+    z-index: 200;
+}
+
+.person:hover .videos {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.3s ease, visibility 0s;
+}
+
+.statisch,
+.bewegt,
+.dynamisch,
+.filmisch {
+    display: flex;
+    gap: 10px;
+    width: 50vw;
+    position: fixed;
+}
+
+
+/* VIDEO-POSITIONEN */
+
+/* OBEN LINKS */
+.statisch {
+    top: 0;
+    left: 0;
+    flex-flow: row wrap;
+}
+
+/* UNTEN LINKS */
+.bewegt {
+    bottom: 0;
+    left: 0;
+    flex-flow: row wrap-reverse;
+}
+
+/* OBEN RECHTS */
+.dynamisch {
+    top: 0;
+    right: 0;
+    flex-flow: row-reverse wrap; /* beginnt von der anderen Seite */
+}
+
+/* UNTEN RECHTS */
+.filmisch {
+    bottom: 0;
+    right: 0;
+    flex-flow: row-reverse wrap-reverse; /* beginnt von der anderen Seite */
+}
+
+
+/* GRÖSSE BEI VERSCHIEDENEN ANZAHLEN */
+
+/* 1–2 Plakate */
+:is(.statisch, .bewegt, .dynamisch, .filmisch) video {
+    max-width: 100%;
+    max-height: 45vh;
+}
+
+/* 3–4 Plakate */
+:is(.statisch, .bewegt, .dynamisch, .filmisch):has(video:nth-child(3)) video {
+    max-height: 28vh;
+}
+
+/* 5 oder mehr Plakate */
+:is(.statisch, .bewegt, .dynamisch, .filmisch):has(video:nth-child(5)) video {
+    max-height: 20vh;
+}

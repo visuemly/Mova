@@ -1,0 +1,44 @@
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition {
+    background: #ffffff;
+}
+
+::view-transition-old(root) {
+    animation: seite-aus 0.6s ease both;
+    mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+    animation: seite-ein 0.6s ease both;
+    mix-blend-mode: normal;
+}
+
+@keyframes seite-aus {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+}
+
+@keyframes seite-ein {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+html.page-transition-leave {
+    animation: seite-aus 0.6s ease both;
+}
+
+html.page-transition-enter {
+    animation: seite-ein 0.6s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(root),
+    ::view-transition-new(root),
+    html.page-transition-leave,
+    html.page-transition-enter {
+        animation: none;
+    }
+}

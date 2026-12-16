@@ -1,0 +1,283 @@
+/* ALLGEMEIN */
+
+:root {
+    /* Eine Grösse für alle Texte in bc-novatica-cyr */
+    --schrift-gross: 1.3rem; /* 1.5 × clamp(8px, 2.5vw, 35px) */
+
+    /* Monospace-Liste (Künstlernamen): Grösse wie im ursprünglichen CSS (1.5 × 0.5rem) */
+    --schrift-mono: 0.5rem;
+}
+
+html {
+    overflow-y: scroll;
+    font-family: bc-novatica-cyr, sans-serif;
+    font-weight: 100;
+    font-size: clamp(8px, 2.5vw, 35px); /* clamp(MINIMUM, DYNAMISCH, MAXIMUM) */
+}
+
+body {
+    margin: 0;
+}
+
+h2 {
+    margin: 0;
+}
+
+
+/* SCHRIFT: Kategorietexte in bc-novatica-cyr (überall gleich gross) */
+
+.kategorie-text,
+.kategorie-text-rechts,
+.prinzip .kategorie-text {
+    font-family: bc-novatica-cyr, sans-serif;
+    font-size: var(--schrift-gross);
+    font-weight: bold;
+}
+
+
+/* LINKS */
+
+a:link, a:visited {
+    color: #00000089;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover, a:active {
+    color: #000000;
+}
+
+
+/* HEADER */
+
+.header {
+    font-family: "dico-mono", monospace;
+    font-weight: 400;
+    font-size: 18px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+    transform: translateY(4vh);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+
+/* KÜNSTLER */
+
+.people {
+    font-family: "dico-mono", monospace;
+    font-size: var(--schrift-mono);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 100dvh;
+    padding: 0 5vw;
+
+    text-align: left;
+    line-height: 1;
+}
+
+.category-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: max-content;
+    max-width: 100%;
+}
+
+.person {
+    display: block;
+    position: relative;
+    margin: 0;
+    transition: opacity 0.3s ease;
+}
+
+.person h2 {
+    font-family: inherit;
+    font-size: 1em;
+    font-weight: bold;
+
+    display: inline;
+    padding: 0;
+    line-height: 1;
+    white-space: normal;
+}
+
+.person:hover {
+    z-index: 100;
+}
+
+.andereschrift {
+    color: #000;
+    transition: color 0.3s ease;
+}
+
+.person:hover .andereschrift {
+    color: #00000089;
+}
+
+
+/* VIDEOS */
+
+.videos {
+    display: flex;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 200;
+}
+
+.person:hover .videos,
+.kategorie:hover .videos {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.3s ease, visibility 0s;
+}
+
+.statisch,
+.bewegt,
+.dynamisch,
+.filmisch {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 10px;
+
+    width: 50vw;
+    position: fixed;
+    z-index: 10;
+}
+
+.statisch video,
+.bewegt video,
+.dynamisch video,
+.filmisch video {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    transition: opacity 0.3s ease;
+}
+
+
+/* VIDEO-POSITIONEN */
+
+/* OBEN LINKS */
+.statisch {
+    top: 0;
+    left: 0;
+    flex-flow: row wrap;
+}
+
+/* UNTEN LINKS */
+.bewegt {
+    bottom: 0;
+    left: 0;
+    flex-flow: row wrap-reverse;
+}
+
+/* OBEN RECHTS */
+.dynamisch {
+    top: 0;
+    right: 0;
+    flex-flow: row-reverse wrap; /* beginnt von der anderen Seite */
+}
+
+/* UNTEN RECHTS */
+.filmisch {
+    bottom: 0;
+    right: 0;
+    flex-flow: row-reverse wrap-reverse; /* beginnt von der anderen Seite */
+}
+
+
+/* GRÖSSE BEI VERSCHIEDENEN ANZAHLEN */
+
+/* 1–2 Plakate */
+.statisch video,
+.bewegt video,
+.dynamisch video,
+.filmisch video {
+    max-height: 45vh;
+}
+
+/* 3–4 Plakate */
+.statisch:has(video:nth-child(3)) video,
+.bewegt:has(video:nth-child(3)) video,
+.dynamisch:has(video:nth-child(3)) video,
+.filmisch:has(video:nth-child(3)) video {
+    max-height: 28vh;
+}
+
+/* 5 oder mehr Plakate */
+.statisch:has(video:nth-child(5)) video,
+.bewegt:has(video:nth-child(5)) video,
+.dynamisch:has(video:nth-child(5)) video,
+.filmisch:has(video:nth-child(5)) video {
+    max-height: 20vh;
+}
+
+
+/* PRINZIP-SEITE */
+
+.prinzip {
+    --liste-hoehe: 4rem; /* Lücke in der Mitte für die Liste */
+
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    padding: 4vh 5vw;
+
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) var(--liste-hoehe) minmax(0, 1fr);
+    justify-items: center;
+
+    overflow: hidden;
+}
+
+.prinzip .kategorie-text {
+    width: 100%;
+    max-width: 40vw;
+    padding: 1vh 0;
+    text-align: center;
+    hyphens: auto;
+}
+
+.prinzip .oben  { grid-row: 1; align-self: end; }
+.prinzip .unten { grid-row: 3; align-self: start; }
+
+
+/* KATEGORIETEXTE */
+
+.kategorie-text,
+.kategorie-text-rechts {
+    max-width: 70vh;
+    padding: 1vh;
+
+    text-align: left;
+    opacity: 0.3;
+
+    word-break: break-word;
+    overflow-wrap: break-word;
+}
+
+.kategorie-text-rechts {
+    text-align: right;
+}

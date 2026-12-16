@@ -1,0 +1,336 @@
+/*@font-face {
+  font-family: 'ESKlarheitPlakat-Blk-TRIAL';
+  src: url('Fonts/ESKlarheitPlakat-Xblk-TRIAL.woff') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+body {
+  font-family: 'ESKlarheitPlakat-Blk-TRIAL';
+}*/
+
+
+/* ALLGEMEIN */
+:root {
+    --header-hoehe: 20px;
+}
+
+html, body {
+    overflow-y: scroll;
+   /* font-family: 'Barlow', 'black';*/
+font-family: bc-novatica-cyr, sans-serif;
+font-weight: 100;
+font-style: normal;
+    font-size: 35.4px;
+    /*text-transform: uppercase;*/
+
+    font-size: clamp(8px, 2.5vw, 35px); /* Dynamische Schriftgröße basierend auf der Viewport-Breite    font-size: clamp(MINIMUM, DYNAMISCH, MAXIMUM) */
+     margin: 0;
+    padding: 0;
+} 
+
+
+/* KÜNSTLERNAMEN */
+
+
+
+h2 {
+    margin-top: 0;
+    margin-bottom: 0;
+    
+    
+
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+
+
+/* LINKS */
+
+a:link, a:visited {
+    color: #000000;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+a:hover, a:active {
+    color: #00000089;
+    text-decoration: none;
+}
+
+
+/* HEADER */
+
+.header {
+
+font-family: "dico-mono", mono;
+font-weight: 400;
+font-style: normal;
+
+
+    font-size: 18px;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    padding: 0px;
+    padding-bottom: 0px;
+
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    align-items: center;
+
+    background: transparent;
+    width: 100%;
+    box-sizing: border-box;
+ transform: translateY(4vh);
+    z-index: 1;
+}
+
+
+/* KÜNSTLER */
+
+.people {
+
+        font-family: "dico-mono", mono;
+
+font-style: normal;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 100dvh;
+
+    position: relative;
+    text-align: left;
+
+     font-size: 0.5rem;
+    font-weight: 300;
+    line-height: 1.2;
+
+    padding: 0 5vw;
+}
+
+
+.people > div {
+    width: 20%;
+       max-width: 700px;
+}
+
+
+
+
+
+
+.person {
+    display: inline;
+    position: relative;
+    margin-right: 15px;
+    transition: opacity 0.3s ease;
+    
+    
+}
+
+.person h2 {
+    display: inline;
+    margin: 0;
+    padding: 0;
+    line-height: 1;
+    white-space: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    
+}
+
+.person:hover {
+    z-index: 100;
+    
+}
+
+.person:hover .videos {
+    visibility: visible;
+    opacity: 1;
+   
+}
+
+.person:not(:hover) {
+    opacity: 0.3;
+   
+}
+
+
+
+
+/* VIDEOS */
+
+.videos {
+    display: flex;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 200;
+}
+
+.person:hover .videos,
+.kategorie:hover .videos {
+    visibility: visible;
+    opacity: 1;
+    transition: opacity 0.3s ease, visibility 0s;
+}
+
+
+.statisch video,
+.bewegt video,
+.dynamisch video,
+.filmisch video {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 20vh;
+    object-fit: contain;
+    flex: 0 1 auto;
+   
+}
+
+
+.statisch,
+.bewegt,
+.dynamisch,
+.filmisch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    width: 50vw;
+    height: auto;
+    overflow: visible;
+
+    position: fixed;
+    z-index: 10;
+     
+}
+
+
+/* VIDEO-POSITIONEN */
+/* OBEN LINKS */
+.statisch {
+    top: 0;
+    left: 0;
+    flex-flow: row wrap;
+    align-content: flex-start;
+    justify-content: flex-start;
+}
+
+/* UNTEN LINKS */
+.bewegt {
+    bottom: 0;
+    left: 0;
+    flex-flow: row wrap-reverse;
+    align-content: flex-start;
+    justify-content: flex-start;
+}
+
+/* OBEN RECHTS */
+.dynamisch {
+    top: 0;
+    right: 0;
+    flex-flow: row-reverse wrap;  /* so fängt es von der anderen seite an*/
+    align-content: flex-start;
+    justify-content: flex-start;
+}
+
+/* UNTEN RECHTS */
+.filmisch {
+    bottom: 0;
+    right: 0;
+    flex-flow: row-reverse wrap-reverse; /* so fängt es von der anderen seite an*/
+    align-content: flex-start;
+    justify-content: flex-start;
+}
+
+/* GRÖSSE BEI VERSCHIEDENEN ANZAHLEN */
+
+/* 1–2 Plakate */
+.statisch video,
+.bewegt video,
+.dynamisch video,
+.filmisch video {
+    max-height: 45vh;
+    transition: opacity 0.3s ease;
+}
+
+/* 3–4 Plakate */
+.statisch:has(video:nth-child(3)) video,
+.bewegt:has(video:nth-child(3)) video,
+.dynamisch:has(video:nth-child(3)) video,
+.filmisch:has(video:nth-child(3)) video {
+    max-height: 28vh;
+}
+
+/* 5 oder mehr Plakate */
+.statisch:has(video:nth-child(5)) video,
+.bewegt:has(video:nth-child(5)) video,
+.dynamisch:has(video:nth-child(5)) video,
+.filmisch:has(video:nth-child(5)) video {
+    max-height: 20vh;
+}
+
+
+
+.kategorie-text {
+    font-family: bc-novatica-cyr, sans-serif;
+font-weight: bold;
+font-style: normal;
+font-size: 35px;
+
+    max-width: 70vh;
+
+    text-align: left;
+    padding: 1vh;
+
+    opacity: 0.3;
+ word-break: break-word;
+    overflow-wrap: break-word;
+  
+
+}
+
+
+
+.kategorie-text-rechts {
+    font-family: bc-novatica-cyr, sans-serif;
+font-weight: bold;
+font-style: normal;
+font-size: 35px;
+
+    max-width: 70vh;
+
+    text-align: right;
+    padding: 1vh;
+
+    opacity: 0.3;
+ word-break: break-word;
+    overflow-wrap: break-word;
+  
+
+}
+
+.andereschrift {
+        font-family: bc-novatica-cyr, sans-serif;
+font-weight: bold;
+font-style: normal;
+text-align:center;
+
+}
